@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 1,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "default",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": {
+          "value": "${sourceDir}/mingw-toolchain.cmake",
+          "type": "FILEPATH"
+        },
+        "MINGW_HOME": "$env{MINGW_HOME}"
+      },
+      "environment": {
+        "PATH": "D:/Programs/mingw64/bin;$penv{PATH}",
+        "MINGW_HOME": "D:/Programs/mingw64"
+      }
+    }
+  ]
+}
