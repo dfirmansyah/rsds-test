@@ -1,6 +1,8 @@
 # Minimum required version for modern CMake practices
 cmake_minimum_required(VERSION 3.10)
 
+set(CMAKE_BUILD_TYPE "DEBUG" CACHE STRING "Sets debug build by default")
+
 # Project definition
 project(UDPProcessor CXX)
 
@@ -10,9 +12,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 find_package( OpenGL REQUIRED )
 
-set( GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE )
-set( GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE )
-set( GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE )
+# GLFW CMake option
+set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+# set(GLFW_LIBRARY_TYPE "SHARED" CACHE BOOL "" FORCE)
+
+# GLEW CMake option
+set(BUILD_UTILS OFF CACHE BOOL "" FORCE)
+
+# Zlib CMake option
+set(ZLIB_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 
 set(ROOTDIR "${CMAKE_SOURCE_DIR}")
 
