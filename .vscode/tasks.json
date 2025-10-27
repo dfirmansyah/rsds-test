@@ -30,7 +30,7 @@
         "command": "${workspaceFolder}/build/bin/udp_processor.exe",
       },
       "options": {
-        "cwd": "D:/Programs/mingw64/bin"
+        "cwd": "$env{MINGW_HOME}/bin"
       },
       "dependsOn": ["CMake > Build"]
     }

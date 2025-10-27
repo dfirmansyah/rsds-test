@@ -84,12 +84,11 @@
     "CMAKE_TOOLCHAIN_FILE": "${workspaceFolder}/mingw-toolchain.cmake"
   },
   "cmake.buildDirectory": "${workspaceFolder}/build",
-  "cmake.cmakePath": "D:/Programs/mingw64/bin/cmake.exe",
+  "cmake.cmakePath": "$env{MINGW_HOME}/bin/cmake.exe",
   "terminal.integrated.env.windows": {
-    "MINGW_HOME": "D:/Programs/mingw64",
     "GLUT": "D:/Programs/libs/freeglut-3.6.0",
     "GLEW": "D:/Programs/libs/glew-2.1.0",
     "GLFW": "D:/Programs/libs/glfw-3.4",
-    "PATH": "${env:PATH};D:/Programs/mingw64/bin"
+    "PATH": "${env:PATH};$env{MINGW_HOME}/bin"
   }
 }

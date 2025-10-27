@@ -5,14 +5,14 @@
             "name": "Debug with GDB",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/bin/udp_processor.exe",
+            "program": "${workspaceFolder}/build/debug/bin/udp_processor.exe",
             "args": [],
             "stopAtEntry": false,
-            "cwd": "D:/Programs/mingw64/bin",
+            "cwd": "${env:MINGW_HOME}/bin",
             "environment": [],
             "externalConsole": true,
             "MIMode": "gdb",
-            "miDebuggerPath": "D:/Programs/mingw64/bin/gdb.exe",
+            "miDebuggerPath": "${env:MINGW_HOME}/bin/gdb.exe",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
