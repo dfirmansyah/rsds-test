@@ -1,39 +1,39 @@
 {
   "version": "2.0.0",
   "tasks": [
-    {
-      "label": "CMake > Clean",
-      "type": "cmake",
-      "command": "clean",
-      "group": "build"
-    },
-    {
-      "label": "CMake > Build",
-      "type": "cmake",
-      "command": "build",
-      "group": "build"
-    },
-    {
-      "label": "CMake > Re-Build",
-      "type": "cmake",
-      "command": "cleanRebuild",
-      "group": "build"
-    },
-    {
-      "label": "App > Launch",
-      "group": "none",
-      "type": "process",
-      "linux": {
-        "command": "${input:app_exec_file}"
-      },
-      "windows": {
-        "command": "${workspaceFolder}/build/bin/udp_processor.exe",
-      },
-      "options": {
-        "cwd": "$env{MINGW_HOME}/bin"
-      },
-      "dependsOn": ["CMake > Build"]
-    }
+    // {
+    //   "label": "CMake > Clean",
+    //   "type": "cmake",
+    //   "command": "clean",
+    //   "group": "build"
+    // },
+    // {
+    //   "label": "CMake > Build",
+    //   "type": "cmake",
+    //   "command": "build",
+    //   "group": "build"
+    // },
+    // {
+    //   "label": "CMake > Re-Build",
+    //   "type": "cmake",
+    //   "command": "cleanRebuild",
+    //   "group": "build"
+    // },
+    // {
+    //   "label": "App > Launch",
+    //   "group": "none",
+    //   "type": "process",
+    //   "linux": {
+    //     "command": "${input:app_exec_file}"
+    //   },
+    //   "windows": {
+    //     "command": "${workspaceFolder}/build/bin/udp_processor.exe",
+    //   },
+    //   "options": {
+    //     "cwd": "$env{MINGW_HOME}/bin"
+    //   },
+    //   "dependsOn": ["CMake > Build"]
+    // }
   ],
   "inputs": [
     {

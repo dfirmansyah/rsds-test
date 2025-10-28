@@ -5,7 +5,7 @@
             "name": "Debug with GDB",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/debug/bin/udp_processor.exe",
+            "program": "${workspaceFolder}/build/debug/bin/rsds.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${env:MINGW_HOME}/bin",

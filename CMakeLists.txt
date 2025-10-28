@@ -38,32 +38,31 @@ set(APP_INCLUDES
 )
 
 set(APP_SRC
-    "${ROOTDIR}/src/packet_processor.cpp"
-    "${ROOTDIR}/src/spx_packet_processor.cpp"
+    "${ROOTDIR}/src/udp_receiver.cpp"
+    "${ROOTDIR}/src/decoder_node.cpp"
 )
 
-include_directories(udp_processor PRIVATE ${APP_INCLUDES})
+include_directories(rsds PRIVATE ${APP_INCLUDES})
 
-# add_library(udp_processor_lib STATIC ${APP_SRC})
+# add_library(rsds_lib STATIC ${APP_SRC})
 
 # Define the executable
-add_executable(udp_processor
+add_executable(rsds
     ${APP_SRC}
-    # src/udp_processor.cpp
-    src/main.cpp
+    src/rsds-main.cpp
 )
 
 # Check if compiling on Windows (MSVC or MinGW)
 if(WIN32)
-    target_link_libraries(udp_processor PRIVATE zlib glew glfw)
+    target_link_libraries(rsds PRIVATE zlib glew glfw)
     message(STATUS "Compiling for Windows (MinGW/MSVC). Linking Winsock.")
     # Link the Winsock library (ws2_32)
-    target_link_libraries(udp_processor PRIVATE ws2_32)
+    target_link_libraries(rsds PRIVATE ws2_32)
 else()
-    target_link_libraries(udp_processor PRIVATE zlib glew glfw)
+    target_link_libraries(rsds PRIVATE zlib glew glfw)
     # Assume POSIX-like system (Linux, macOS, etc.)
     message(STATUS "Compiling for POSIX-like system (Linux/macOS).")
     # No extra libraries needed for standard POSIX sockets and pthreads (handled by C++ standard library)
 endif()
 
-# The final executable will be named 'udp_processor' (or 'udp_processor.exe' on Windows)
+# The final executable will be named 'rsds' (or 'rsds.exe' on Windows)

@@ -77,7 +77,9 @@
     "xmemory": "cpp",
     "xstring": "cpp",
     "xtr1common": "cpp",
-    "forward_list": "cpp"
+    "forward_list": "cpp",
+    "ios": "cpp",
+    "cinttypes": "cpp"
   },
   "cmake.generator": "MinGW Makefiles",
   "cmake.configureSettings": {

@@ -1,14 +1,18 @@
-#ifndef SPX_PACKET_PROCESSOR_H
-#define SPX_PACKET_PROCESSOR_H
+#ifndef BYTE_DEDCODER_H
+#define BYTE_DEDCODER_H
 
-#include "packet_processor.h"
+#include <thread>
+#include "video_radar_data.h"
 #include <zlib.h>
+
+#include <cmath>
+#include <cstring>
 
 const int MAX_RANGE_SAMPLES = 2048;
 const int HEADER_SIZE = 72;
 const int MIN_PACKET_SIZE = HEADER_SIZE + 4;
 
-// Structure to map the header layout for easier access.
+// Structure to map the SPX header layout for easier access.
 // Note: Alignment and padding might be an issue. Direct byte reading is safer.
 // For simplicity, we'll define a struct to visualize the layout, but
 // we'll rely on direct byte-level access for *actual* field extraction
@@ -26,26 +30,28 @@ struct HeaderData
   uint8_t padding5[26]; // 26x
 };
 
-class SpxProcessor : public AbstractPacketProcessor
+// using VideoRadarData_ptr = std::unique_ptr<VideoRadarData>;
+
+class ByteDecoder
 {
-public:
-  SpxProcessor() : AbstractPacketProcessor() {}
-
-  void processPacket(Packet &&p) override;
-
 private:
-  uint16_t ntohs_custom(uint16_t value) {
+  static const int MAX_RANGE_SAMPLES = 2048;
+  static const int HEADER_SIZE = 72;
+  static const int MIN_PACKET_SIZE = HEADER_SIZE + 4;
+
+  uint16_t ntohs_custom(uint16_t value)
+  {
     // This is a common way to handle network-to-host conversion in C/C++
     // for systems that might be little-endian.
     return (value << 8) | (value >> 8);
   }
 
-  bool decompress_video_cells(std::vector<uint8_t> compressed_data, std::vector<uint8_t>& video_cells)
+  bool decompress_video_cells(std::vector<uint8_t> compressed_data, std::vector<uint8_t> &video_cells)
   {
     video_cells.clear();
     if (compressed_data.empty())
     {
-      // No compressed data to process      
+      // No compressed data to process
       return false;
     }
 
@@ -114,6 +120,43 @@ private:
 
     return true;
   }
-};
 
-#endif // SPX_PACKET_PROCESSOR_H
+public:
+  ByteDecoder() {}
+
+  // virtual ~ByteDecoder() = default;
+  virtual ~ByteDecoder() = default;
+
+  // virtual VideoRadarData* processPacket(RawPacket packet) = 0;
+
+  // Class is non-copyable
+  // ByteDecoder(const ByteDecoder &) = delete;
+  // ByteDecoder &operator=(const ByteDecoder &) = delete;
+
+  VideoRadarData* processPacket(RawPacket packet)
+  {
+    if (packet.size() < MIN_PACKET_SIZE)
+      return nullptr;
+
+    HeaderData header;
+    std::memcpy(&header, packet.data(), sizeof(HeaderData));
+
+    double azimuth = 0.0;
+    azimuth = ntohs_custom(header.azimuth) * (360 / pow(2, 16));
+
+    std::vector<uint8_t> video_cells;
+    const std::vector<uint8_t> compressed_data(packet.begin() + HEADER_SIZE, packet.end());
+
+    uint16_t cells_len = 0;
+    if (decompress_video_cells(compressed_data, video_cells))
+      cells_len = video_cells.size();
+
+    // VideoRadarData vdr = {header.seq1, azimuth, video_cells};
+    // VideoRadarData_ptr result(&vdr);
+    // return std::move(vdr);
+    return new VideoRadarData{header.seq1, azimuth, video_cells}; // TODO: Memory leak
+  }
+}
+;
+
+#endif // BYTE_DEDCODER_H
