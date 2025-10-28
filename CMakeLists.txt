@@ -37,10 +37,10 @@ set(APP_INCLUDES
     "${ROOTDIR}/src/include"
 )
 
-set(APP_SRC
-    "${ROOTDIR}/src/udp_receiver.cpp"
-    "${ROOTDIR}/src/decoder_node.cpp"
-)
+# set(APP_SRC
+#     "${ROOTDIR}/src/udp_receiver.cpp"
+#     "${ROOTDIR}/src/decoder_node.cpp"
+# )
 
 include_directories(rsds PRIVATE ${APP_INCLUDES})
 
