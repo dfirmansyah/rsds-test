@@ -154,7 +154,7 @@ public:
     // VideoRadarData vdr = {header.seq1, azimuth, video_cells};
     // VideoRadarData_ptr result(&vdr);
     // return std::move(vdr);
-    return new VideoRadarData{header.seq1, azimuth, video_cells}; // TODO: Memory leak
+    return new VideoRadarData{header.seq1, header.azimuth, azimuth, video_cells}; // TODO: Memory leak
   }
 }
 ;

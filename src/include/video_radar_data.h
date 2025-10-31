@@ -6,6 +6,7 @@
 
 struct VideoRadarData {
     uint16_t sequence;
+    uint16_t azimuth_idx;
     double azimuth; // degrees
     std::vector<uint8_t> cells; // video data
 };
